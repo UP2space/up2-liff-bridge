@@ -64,6 +64,9 @@ if (!idToken) {
 }
 
 status.textContent = 'LINE ID Token: Available (not transmitted)';
+      
+document.getElementById('verifyLineBtn').disabled = false;
+
 
 
     } catch (error) {
@@ -71,8 +74,22 @@ status.textContent = 'LINE ID Token: Available (not transmitted)';
     }
   }
 
+document.getElementById('verifyLineBtn').addEventListener('click', () => {
+  document.getElementById('lineStatus').textContent =
+    'Gateway verification not enabled yet';
+});
+
   initRecoveryLIFF();
 </script>
+
+<button
+  id="verifyLineBtn"
+  type="button"
+  disabled
+  style="padding:12px 20px; margin:16px 0;"
+>
+  Verify LINE Login
+</button>
 
 </body>
 </html>
