@@ -35,10 +35,35 @@
 
     <div class="status">
       TEST ENVIRONMENT ONLY<br>
-      LINE Login: Disabled<br>
+      <span id="lineStatus">LINE Login: Checking...</span><br>
       Booking: Disabled<br>
       Payment: Disabled
     </div>
   </div>
+  
+<script>
+  const RECOVERY_LIFF_ID = '2012402500-1BkYjfJu';
+
+  async function initRecoveryLIFF() {
+    const status = document.getElementById('lineStatus');
+
+    try {
+      await liff.init({ liffId: RECOVERY_LIFF_ID });
+
+      if (!liff.isLoggedIn()) {
+        status.textContent = 'LINE Login: Not logged in';
+        return;
+      }
+
+      status.textContent = 'LINE Login: Verified in LIFF';
+
+    } catch (error) {
+      status.textContent = 'LINE Login: Initialization failed';
+    }
+  }
+
+  initRecoveryLIFF();
+</script>
+
 </body>
 </html>
