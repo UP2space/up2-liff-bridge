@@ -55,7 +55,16 @@
         return;
       }
 
-      status.textContent = 'LINE Login: Verified in LIFF';
+      
+const idToken = liff.getIDToken();
+
+if (!idToken) {
+  status.textContent = 'LINE ID Token: Unavailable';
+  return;
+}
+
+status.textContent = 'LINE ID Token: Available (not transmitted)';
+
 
     } catch (error) {
       status.textContent = 'LINE Login: Initialization failed';
