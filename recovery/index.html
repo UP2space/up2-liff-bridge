@@ -41,6 +41,10 @@
     </div>
   </div>
   
+  <button id="verifyLineBtn" type="button" disabled>
+  Verify LINE Login
+</button>
+  
 <script>
   const RECOVERY_LIFF_ID = '2012402500-1BkYjfJu';
 
@@ -74,22 +78,18 @@ document.getElementById('verifyLineBtn').disabled = false;
     }
   }
 
-document.getElementById('verifyLineBtn').addEventListener('click', () => {
-  document.getElementById('lineStatus').textContent =
-    'Gateway verification not enabled yet';
-});
-
   initRecoveryLIFF();
 </script>
 
-<button
-  id="verifyLineBtn"
-  type="button"
-  disabled
-  style="padding:12px 20px; margin:16px 0;"
->
-  Verify LINE Login
-</button>
+<script>
+
+  document.getElementById('verifyLineBtn')
+    .addEventListener('click', () => {
+      document.getElementById('lineStatus').textContent =
+        'Gateway verification not enabled yet';
+    });
+
+</script>
 
 </body>
 </html>
