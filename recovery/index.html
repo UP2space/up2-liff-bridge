@@ -91,6 +91,12 @@ document.getElementById('verifyLineBtn').disabled = false;
       'Gateway connection preparation complete. Token not transmitted.';
   });
 </script>
-
+<form id="gatewayForm"
+      method="POST"
+      target="_self"
+      style="display:none">
+  <input type="hidden" name="action" value="verify_line_login">
+  <input type="hidden" name="idToken" id="gatewayIdToken">
+</form>
 </body>
 </html>
