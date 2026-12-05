@@ -84,11 +84,12 @@ document.getElementById('verifyLineBtn').disabled = false;
 <script>
 
   document.getElementById('verifyLineBtn')
-    .addEventListener('click', () => {
-      document.getElementById('lineStatus').textContent =
-       'HTTP POST test passed. LINE verification pending.';
-    });
+  .addEventListener('click', () => {
+    const status = document.getElementById('lineStatus');
 
+    status.textContent =
+      'Gateway connection preparation complete. Token not transmitted.';
+  });
 </script>
 
 </body>
