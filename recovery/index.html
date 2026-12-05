@@ -99,5 +99,8 @@ document.getElementById('verifyLineBtn').disabled = false;
   <input type="hidden" name="action" value="verify_line_login">
   <input type="hidden" name="idToken" id="gatewayIdToken">
 </form>
+  <script>
+  document.getElementById('gatewayForm').action = GATEWAY_EXEC_URL;
+</script>
 </body>
 </html>
