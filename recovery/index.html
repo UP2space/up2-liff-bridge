@@ -83,13 +83,33 @@ document.getElementById('verifyLineBtn').disabled = false;
 
 <script>
 
-  document.getElementById('verifyLineBtn')
+  
+const ENABLE_GATEWAY_TEST = false;
+
+document.getElementById('verifyLineBtn')
   .addEventListener('click', () => {
     const status = document.getElementById('lineStatus');
 
-    status.textContent =
-      'Gateway connection preparation complete. Token not transmitted.';
+    if (!ENABLE_GATEWAY_TEST) {
+      status.textContent = 'Gateway test not enabled';
+      return;
+    }
+
+    const token = liff.isLoggedIn() ? liff.getIDToken() : null;
+
+    if (!token) {
+      status.textContent = 'LINE Login required';
+      return;
+    }
+
+    const form = document.getElementById('gatewayForm');
+    form.action = GATEWAY_EXEC_URL;
+    document.getElementById('gatewayIdToken').value = token;
+
+    status.textContent = 'Verifying LINE Login...';
+    form.submit();
   });
+
 </script>
 <form id="gatewayForm"
       method="POST"
