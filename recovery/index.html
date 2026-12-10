@@ -125,7 +125,7 @@ document.getElementById('verifyLineBtn')
 </form>
   <script>
   document.getElementById('gatewayForm').action = GATEWAY_EXEC_URL;
-  document.getElementById('recoveryBookingForm').action = RECOVERY_BACKEND_URL;
+  
     
   document.getElementById('testBookingBtn')
   .addEventListener('click', () => {
@@ -147,5 +147,9 @@ document.getElementById('verifyLineBtn')
   <input type="hidden" name="quantity" value="1">
   <input type="hidden" name="idToken" id="recoveryBookingToken">
 </form>
+  <script>
+  document.getElementById('recoveryBookingForm').action =
+    RECOVERY_BACKEND_URL;
+</script>
 </body>
 </html>
