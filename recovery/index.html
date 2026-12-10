@@ -125,6 +125,12 @@ document.getElementById('verifyLineBtn')
 </form>
   <script>
   document.getElementById('gatewayForm').action = GATEWAY_EXEC_URL;
+    
+  document.getElementById('testBookingBtn')
+  .addEventListener('click', () => {
+    document.getElementById('lineStatus').textContent =
+      'Booking button ready. No request sent.';
+  });
 </script>
 </body>
 </html>
