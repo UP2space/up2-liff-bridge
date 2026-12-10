@@ -129,8 +129,15 @@ document.getElementById('verifyLineBtn')
     
   document.getElementById('testBookingBtn')
   .addEventListener('click', () => {
-    document.getElementById('lineStatus').textContent =
-      'Booking button ready. No request sent.';
+    const status = document.getElementById('lineStatus');
+
+    if (!liff.isLoggedIn() || !liff.getIDToken()) {
+      status.textContent = 'LINE Login required';
+      return;
+    }
+
+    status.textContent =
+      'Booking test ready. Backend connection disabled.';
   });
 </script>
   <form id="recoveryBookingForm" method="POST"
