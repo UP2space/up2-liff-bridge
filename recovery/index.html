@@ -132,5 +132,12 @@ document.getElementById('verifyLineBtn')
       'Booking button ready. No request sent.';
   });
 </script>
+  <form id="recoveryBookingForm" method="POST"
+      action="" target="_self" style="display:none">
+  <input type="hidden" name="page" value="recovery">
+  <input type="hidden" name="action" value="create_recovery_booking">
+  <input type="hidden" name="quantity" value="1">
+  <input type="hidden" name="idToken" id="recoveryBookingToken">
+</form>
 </body>
 </html>
