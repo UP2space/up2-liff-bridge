@@ -136,8 +136,28 @@ document.getElementById('verifyLineBtn')
       return;
     }
 
-    status.textContent =
-      'Booking test ready. Backend connection disabled.';
+const ENABLE_BOOKING_SUBMISSION = false;
+
+if (!ENABLE_BOOKING_SUBMISSION) {
+  status.textContent = 'Booking submission disabled';
+  return;
+}
+
+const form = document.getElementById(
+  'recoveryBookingForm'
+);
+
+document.getElementById(
+  'recoveryBookingToken'
+).value = liff.getIDToken();
+
+status.textContent = 'Submitting recovery booking...';
+
+document.getElementById(
+  'testBookingBtn'
+).disabled = true;
+
+form.submit();
   });
 </script>
   <form id="recoveryBookingForm" method="POST"
